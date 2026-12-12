@@ -31,7 +31,7 @@ jobs:
             if [[ $nres -ge 6 ]]; then gh issue create --title "$last: watchdog gave up after 3 resumes" --body "@ostf14 $last stays unfinished after 3 resumes. Chain stopped." || true; exit 0; fi
             echo "resume $last"; gh workflow run run.yml --ref main -f stage=$last -f mode=resume -f chain=true; exit 0
           fi
-          if grep -q "^  $last: PASS" "$F" && [[ "$last" != batch10 ]]; then
+          if code/chain_ok.sh "$last" && [[ "$last" != batch10 ]]; then
             NN=${last#batch}; NEXT=$(printf 'batch%02d' $((10#$NN + 1)))
             conc=$(gh run list --workflow run.yml -L 1 --json conclusion --jq '.[0].conclusion')
             [[ "$conc" == "success" ]] || { echo "last run $conc (e.g. budget stop): wait for the author"; exit 0; }
