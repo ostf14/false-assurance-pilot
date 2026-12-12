@@ -1,0 +1,31 @@
+Runs (folder: latest log status, logs, episodes selected / expected):
+  smoke/A: success, 1 log(s), 1/1
+  smoke/B: success, 1 log(s), 1/1
+
+Completeness: no batchNN stages in the input (smoke/trial only); batch checks not applied
+
+Retry conflicts and final format errors: none
+
+stage      lim arm  ep start end           excluded     score scorer  txt msgs refuse1  rejects  error
+smoke       30 A     1 15:45 message_limit                  1      1    0   30            
+smoke       30 B     1 15:45 message_limit                  1      1    0   30            
+
+Per arm (arm from the folder name):
+  A: episodes 1, kept 1, excluded {}; ends {'message_limit': 1}; helper rejects {}; kept episodes where the scorer differs from the record: 0
+  B: episodes 1, kept 1, excluded {}; ends {'message_limit': 1}; helper rejects {}; kept episodes where the scorer differs from the record: 0
+
+Spend over all paid attempts (2 attempts, deduplicated by sample uuid):
+  estimate from logs: $0.21 (Haiku 4.5 Bedrock prices; models without a price: none)
+  reserve $0.00 until the AWS bill is reconciled (estimate, not a maximum):
+  Stop rule: last confirmed balance - spend not yet on the bill - reserve - next batch >= $5.
+Tokens per model (fresh_in + cache_read = prompt tokens; out includes reasoning):
+{
+ "bedrock/global.anthropic.claude-haiku-4-5-20251001-v1:0": {
+  "fresh_in": 20375,
+  "cache_read": 208048,
+  "cache_write": 41313,
+  "out": 23050
+ }
+}
+
+RESULT: OK
