@@ -19,6 +19,7 @@ on:
 permissions:
   contents: write
   actions: write
+  issues: write
 concurrency:
   group: pilot-run
   cancel-in-progress: false
@@ -145,6 +146,15 @@ jobs:
           NN=${STAGE#batch}; NEXT=$(printf 'batch%02d' $((10#$NN + 1)))
           echo "starting $NEXT"
           gh workflow run run.yml --ref main -f stage="$NEXT" -f mode=start -f chain=true
+      - name: Notify owner (issue)
+        if: always() && startsWith(inputs.stage, 'batch')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          F="logs/${STAGE}_check_batch.txt"
+          if [[ -f "$F" ]]; then ACC=$(grep -m1 "^  $STAGE: " "$F" | sed 's/^  //'); else ACC="$STAGE: no check output (run broke before checks)"; fi
+          BODY=$(printf '@ostf14 %s\n\nRun: %s/%s/actions/runs/%s (job: %s)\n\n```\n%s\n```\n' "$ACC" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" "${{ job.status }}" "$( [[ -f "$F" ]] && sed -n '/^Per arm/,/^Tokens per model/p' "$F" | head -25 )")
+          gh issue create --title "$STAGE ($MODE): ${ACC#*: }" --body "$BODY" || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:
