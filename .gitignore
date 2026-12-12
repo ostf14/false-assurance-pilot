@@ -1,0 +1,5 @@
+code/A/
+code/B/
+.venv/
+__pycache__/
+*.zip
