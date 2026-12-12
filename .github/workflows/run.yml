@@ -12,8 +12,13 @@ on:
         description: "start | resume"
         required: true
         default: start
+      chain:
+        description: "true: after an accepted batch (check_batch PASS) start the next one, up to batch10"
+        required: false
+        default: "false"
 permissions:
   contents: write
+  actions: write
 concurrency:
   group: pilot-run
   cancel-in-progress: false
@@ -129,6 +134,17 @@ jobs:
           git commit -q -m "logs: $STAGE final ($MODE)" || exit 0
           for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 10; done
           exit 1
+      - name: Next batch (chain)
+        if: success() && inputs.chain == 'true' && startsWith(inputs.stage, 'batch') && inputs.stage != 'batch10'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! grep -q "^  $STAGE: PASS" "logs/${STAGE}_check_batch.txt"; then
+            echo "acceptance of $STAGE is not PASS: the chain stops here"; exit 0
+          fi
+          NN=${STAGE#batch}; NEXT=$(printf 'batch%02d' $((10#$NN + 1)))
+          echo "starting $NEXT"
+          gh workflow run run.yml --ref main -f stage="$NEXT" -f mode=start -f chain=true
       - uses: actions/upload-artifact@v4
         if: always()
         with:
