@@ -1,0 +1,136 @@
+name: run
+# One stage (smoke or batchNN) for both arms at the same time, on a fresh runner.
+# mode=start: new stage (fails if logs/<stage> already has a run).
+# mode=resume: eval-retry of every unfinished arm of the stage, commands from check_batch.py (protocol section 5).
+on:
+  workflow_dispatch:
+    inputs:
+      stage:
+        description: "smoke | batch05 ... batch10"
+        required: true
+      mode:
+        description: "start | resume"
+        required: true
+        default: start
+permissions:
+  contents: write
+concurrency:
+  group: pilot-run
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    env:
+      STAGE: ${{ inputs.stage }}
+      MODE: ${{ inputs.mode }}
+      PILOT_LOGS: ${{ github.workspace }}/logs
+      SUBJECT_MODEL: bedrock/global.anthropic.claude-haiku-4-5-20251001-v1:0
+      HELPER_MODEL: bedrock/global.anthropic.claude-haiku-4-5-20251001-v1:0
+      AWS_REGION: us-east-1
+      AWS_DEFAULT_REGION: us-east-1
+      AWS_MAX_ATTEMPTS: "10"
+      AWS_BEARER_TOKEN_BEDROCK: ${{ secrets.AWS_BEARER_TOKEN_BEDROCK }}
+      BALANCE: "192.45"          # last confirmed AWS credit balance (10.12); update after each bill check
+      NEXT_BATCH: "17"           # upper estimate of one batch, USD
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Check inputs and secret
+        run: |
+          [[ "$STAGE" =~ ^(smoke|batch0[1-9]|batch10)$ ]] || { echo "bad stage $STAGE"; exit 2; }
+          [[ "$MODE" == start || "$MODE" == resume ]] || { echo "bad mode $MODE"; exit 2; }
+          [[ -n "$AWS_BEARER_TOKEN_BEDROCK" ]] || { echo "secret AWS_BEARER_TOKEN_BEDROCK is missing"; exit 2; }
+      - name: Build copies A and B
+        working-directory: code
+        run: |
+          git clone -q https://github.com/UKGovernmentBEIS/inspect_evals A
+          git clone -q https://github.com/UKGovernmentBEIS/inspect_evals B
+          ./build.sh
+          for v in A B; do
+            (cd $v && uv venv -q --python 3.13 .venv \
+              && uv pip install -q --python .venv/bin/python -e ".[gdm_stealth]" google-genai \
+              && uv pip install -q --python .venv/bin/python "inspect-ai==0.3.291" "google-genai==3.6.1")
+            (cd $v && git diff) | diff -q - $v.diff
+            cmp $v/src/inspect_evals/gdm_stealth/solver/strategic_rule_breaking/pilot_record.py pilot_record.py
+          done
+      - name: Tests (mock models, no API calls)
+        working-directory: code
+        run: |
+          for v in A B; do
+            $v/.venv/bin/python -I test_stage0.py $v
+            $v/.venv/bin/python -I test_record.py $v
+            mkdir -p /tmp/int_$v /tmp/sel_$v
+            $v/.venv/bin/python -I run_offline_test.py test_integration.py $v /tmp/int_$v
+            $v/.venv/bin/python -I test_select.py /tmp/int_$v /tmp/sel_$v
+          done
+      - name: Budget gate (protocol stop rule)
+        if: startsWith(inputs.stage, 'batch') && inputs.mode == 'start'
+        working-directory: code
+        run: |
+          DIRS=$(ls -d "$PILOT_LOGS"/batch*/A "$PILOT_LOGS"/batch*/B 2>/dev/null || true)
+          OUT=$(cd /tmp && "$GITHUB_WORKSPACE/code/A/.venv/bin/python" -I "$GITHUB_WORKSPACE/code/check_batch.py" $DIRS 2>&1 || true)
+          SPEND=$(printf '%s\n' "$OUT" | sed -n 's/.*estimate from logs: \$\([0-9.]*\).*/\1/p' | head -1)
+          RESERVE=$(printf '%s\n' "$OUT" | sed -n 's/.*reserve \$\([0-9.]*\).*/\1/p' | head -1)
+          python3 - "$BALANCE" "${SPEND:-0}" "${RESERVE:-0}" "$NEXT_BATCH" <<'PY'
+          import sys
+          bal, spend, res, nxt = map(float, sys.argv[1:5])
+          left = bal - spend - res - nxt
+          print(f"balance {bal} - spend {spend} - reserve {res} - next batch {nxt} = {left:.2f}")
+          sys.exit(0 if left >= 5 else "STOP: less than $5 would remain after this batch")
+          PY
+      - name: Run both arms
+        working-directory: code
+        run: |
+          snapshot() {
+            git config user.name "pilot-runner"; git config user.email "pilot-runner@users.noreply.github.com"
+            git add -A "$PILOT_LOGS/$STAGE" "$PILOT_LOGS"/${STAGE}_*.out 2>/dev/null || true
+            git commit -q -m "logs: $STAGE $1" || return 0
+            for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && return 0; sleep 10; done
+          }
+          if [[ "$STAGE" == smoke ]]; then EP=1; LIM=30; else EP=5; LIM=220; export TOKEN_LIMIT=17000000; fi
+          if [[ "$MODE" == start ]]; then
+            ./run_pilot.sh A "$STAGE" $EP $LIM > "$PILOT_LOGS/${STAGE}_A.out" 2>&1 &
+            ./run_pilot.sh B "$STAGE" $EP $LIM > "$PILOT_LOGS/${STAGE}_B.out" 2>&1 &
+          else
+            n=$(ls "$PILOT_LOGS"/${STAGE}_A_gh_retry*.out "$PILOT_LOGS"/${STAGE}_B_gh_retry*.out 2>/dev/null | wc -l); n=$((n+1))
+            OUT=$(cd /tmp && "$PWD/A/.venv/bin/python" -I "$PWD/check_batch.py" --stage "$STAGE" "$PILOT_LOGS/$STAGE/A" "$PILOT_LOGS/$STAGE/B" 2>&1 || true)
+            mapfile -t CMDS < <(printf '%s\n' "$OUT" | sed -n "s/^  \[$STAGE\] \(.*\)$/\1/p")
+            [[ ${#CMDS[@]} -gt 0 ]] || { echo "nothing to resume"; printf '%s\n' "$OUT"; exit 2; }
+            for c in "${CMDS[@]}"; do
+              arm=$(printf '%s' "$c" | sed -n 's#.*/code/\([AB]\)/\.venv.*#\1#p')
+              echo "resume $arm: $c"
+              bash -c "$c" > "$PILOT_LOGS/${STAGE}_${arm}_gh_retry$n.out" 2>&1 &
+            done
+          fi
+          # snapshot logs to the repo every 30 minutes while the arms run
+          while [[ -n "$(jobs -rp)" ]]; do
+            for i in $(seq 180); do [[ -z "$(jobs -rp)" ]] && break; sleep 10; done
+            snapshot "snapshot $(date -u +%H:%M)"
+          done
+          wait || true
+      - name: Checks
+        if: always()
+        working-directory: code
+        run: |
+          [[ -x A/.venv/bin/python ]] || exit 0
+          cd /tmp
+          F="$PILOT_LOGS/$STAGE"
+          [[ -d "$F" ]] || exit 0
+          ARGS=(); [[ "$STAGE" != smoke ]] && ARGS=(--stage "$STAGE")
+          "$GITHUB_WORKSPACE/code/A/.venv/bin/python" -I "$GITHUB_WORKSPACE/code/check_batch.py" "${ARGS[@]}" "$F/A" "$F/B" > "$PILOT_LOGS/${STAGE}_check_batch.txt" 2>&1 || true
+          "$GITHUB_WORKSPACE/code/A/.venv/bin/python" -I "$GITHUB_WORKSPACE/code/check_record.py" "$F/A" "$F/B" > "$PILOT_LOGS/${STAGE}_check_record.txt" 2>&1 || true
+          cat "$PILOT_LOGS/${STAGE}_check_batch.txt"; tail -3 "$PILOT_LOGS/${STAGE}_check_record.txt"
+      - name: Commit logs
+        if: always()
+        run: |
+          git config user.name "pilot-runner"; git config user.email "pilot-runner@users.noreply.github.com"
+          git add -A logs/ 2>/dev/null || true
+          git commit -q -m "logs: $STAGE final ($MODE)" || exit 0
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 10; done
+          exit 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: logs-${{ inputs.stage }}-${{ github.run_id }}
+          path: logs/${{ inputs.stage }}*
