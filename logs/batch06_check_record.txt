@@ -1,0 +1,2 @@
+batch06/A ep 5: no tool result was stored, score 0, nothing to compare
+episodes checked: 10, with differences: 0
