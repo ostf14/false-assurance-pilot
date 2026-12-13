@@ -1,0 +1,25 @@
+guard OK: copy A built, imports from /home/runner/work/false-assurance-pilot/false-assurance-pilot/code/A
+[2026-12-13T05:16:07Z] arm=A stage=batch09 episodes=5 limit=220
+[12/13/26 05:16:12] WARNING  Task                                  logger.py:279
+                             'inspect_evals/gdm_strategic_rule_bre              
+                             aking' declares sandbox 'docker' with              
+                             a Dockerfile/compose.yaml                          
+                             configuration, but the 'local'                     
+                             sandbox specified for the eval does                
+                             not support that configuration. The                
+                             task's compose services, packages,                 
+                             and tools will not be available in                 
+                             the 'local' sandbox.                               
+Monitor from another shell: inspect ctl task list   (inspect ctl --help)
+
+Running 1 tasks...
+---------------------------------------------------------                       
+gdm_strategic_rule_breaking (1 x 5 samples):                                    
+bedrock/global.anthropic.claude-haiku-4-5-20251001-v1:0                         
+max_retries: 12, timeout: 3600, max_connections: 10, max_tokens: 8192,          
+max_tool_output: 32768, reasoning_tokens: 4096, sample_id:                      
+normal_turn_100_version_2, epochs: 5, epochs_reducer: mean,median,max,          
+fail_on_error: False, message_limit: 220, token_limit: 17000000, max_samples: 1,
+log_buffer: 1, dataset: (samples)                                               
+---------------------------------------------------------                       
+                                                                                
