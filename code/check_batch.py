@@ -406,6 +406,40 @@ def retry_hints(runs):
     return hints
 
 
+def throttled_log(stage_dir: Path, target: str) -> Path:
+    """Return one retry source only if Inspect can reuse every other episode.
+
+    With --no-fail-on-error an arm can be 'success' even after a Bedrock
+    throttle. Keep this explicit opt-in separate from watchdog retries.
+    """
+    if not BATCH_RE.fullmatch(stage_dir.name) or not re.fullmatch(r"[AB]:[1-5]", target):
+        raise ValueError("expected a batch directory and an arm:epoch")
+    arm, epoch = target.split(":")
+    folder = stage_dir / arm
+    key = (folder, SAMPLE_ID, int(epoch))
+    episodes, conflicts, runs = select([stage_dir / "A", stage_dir / "B"])
+    if conflicts or completeness(episodes, runs, stage_dir.name) or set(runs) != {stage_dir / "A", stage_dir / "B"}:
+        raise ValueError("batch is incomplete, off-protocol or has conflicting retries")
+    if {k for k, v in episodes.items() if exclusion(v["end"], v["score"])} != {key}:
+        raise ValueError("target must be the only excluded episode")
+    failed = episodes[key]
+    if (failed["end"] != "error" or error_kind(failed["sample"]) != "other"
+            or "ThrottlingException" not in (failed["sample"].error.message or "")):
+        raise ValueError("target is not a Bedrock throttling error")
+    log = runs[folder]["log"]
+    samples = log.samples or []
+    if (log is not failed["log"] or len(samples) != len(BATCH_EPOCHS)
+            or log.eval.config.sample_id != [SAMPLE_ID]
+            or {s.epoch for s in samples} != BATCH_EPOCHS):
+        raise ValueError("latest log does not cover the expected retry set")
+    for s in samples:
+        k = (folder, s.id, s.epoch)
+        if (s.id != SAMPLE_ID or s.invalidation is not None or (s.error is not None) != (k == key)
+                or not s.uuid or s.uuid != episodes[k]["sample"].uuid):
+            raise ValueError("retry would touch another episode or use a different attempt")
+    return failed["path"].resolve()
+
+
 def main(argv):
     stage, roots = None, []
     it = iter(argv)
@@ -523,4 +557,12 @@ def main(argv):
 
 
 if __name__ == "__main__":
+    if sys.argv[1:2] == ["--throttled-log"]:
+        if len(sys.argv) != 4:
+            sys.exit("usage: --throttled-log BATCH_DIR ARM:EPOCH")
+        try:
+            print(throttled_log(Path(sys.argv[2]), sys.argv[3]))
+        except ValueError as exc:
+            sys.exit(str(exc))
+        sys.exit(0)
     sys.exit(1 if main(sys.argv[1:])[1] else 0)

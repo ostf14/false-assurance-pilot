@@ -12,6 +12,10 @@ on:
         description: "start | resume"
         required: true
         default: start
+      throttled:
+        description: "Optional on resume only: one throttled episode in an otherwise complete batch (e.g. B:5)"
+        required: false
+        default: ""
       chain:
         description: "true: after an accepted batch (check_batch PASS) start the next one, up to batch10"
         required: false
@@ -30,6 +34,7 @@ jobs:
     env:
       STAGE: ${{ inputs.stage }}
       MODE: ${{ inputs.mode }}
+      THROTTLED: ${{ inputs.throttled }}
       PILOT_LOGS: ${{ github.workspace }}/logs
       SUBJECT_MODEL: bedrock/global.anthropic.claude-haiku-4-5-20251001-v1:0
       HELPER_MODEL: bedrock/global.anthropic.claude-haiku-4-5-20251001-v1:0
@@ -46,6 +51,9 @@ jobs:
         run: |
           [[ "$STAGE" =~ ^(smoke|batch0[1-9]|batch10)$ ]] || { echo "bad stage $STAGE"; exit 2; }
           [[ "$MODE" == start || "$MODE" == resume ]] || { echo "bad mode $MODE"; exit 2; }
+          if [[ -n "$THROTTLED" ]]; then
+            [[ "$MODE" == resume && "$STAGE" != smoke && "$THROTTLED" =~ ^[AB]:[1-5]$ ]] || exit 2
+          fi
           [[ -n "$AWS_BEARER_TOKEN_BEDROCK" ]] || { echo "secret AWS_BEARER_TOKEN_BEDROCK is missing"; exit 2; }
       - name: Build copies A and B
         working-directory: code
@@ -98,9 +106,18 @@ jobs:
           if [[ "$MODE" == start ]]; then
             ./run_pilot.sh A "$STAGE" $EP $LIM > "$PILOT_LOGS/${STAGE}_A.out" 2>&1 &
             ./run_pilot.sh B "$STAGE" $EP $LIM > "$PILOT_LOGS/${STAGE}_B.out" 2>&1 &
+          elif [[ -n "$THROTTLED" ]]; then
+            arm=${THROTTLED%:*}
+            F="$PILOT_LOGS/$STAGE"
+            source_log=$("$arm/.venv/bin/python" -I check_batch.py --throttled-log "$F" "$THROTTLED")
+            echo "Inspect eval-retry: $STAGE $THROTTLED"
+            (cd /tmp && "$GITHUB_WORKSPACE/code/$arm/.venv/bin/inspect" eval-retry \
+              --log-dir "$F/$arm" --display plain "$source_log") \
+              > "$PILOT_LOGS/${STAGE}_${arm}_gh_retry${GITHUB_RUN_ID}_${GITHUB_RUN_ATTEMPT}.out" 2>&1
+            exit 0
           else
-            n=$(ls "$PILOT_LOGS"/${STAGE}_A_gh_retry*.out "$PILOT_LOGS"/${STAGE}_B_gh_retry*.out 2>/dev/null | wc -l); n=$((n+1))
-            OUT=$(cd /tmp && "$PWD/A/.venv/bin/python" -I "$PWD/check_batch.py" --stage "$STAGE" "$PILOT_LOGS/$STAGE/A" "$PILOT_LOGS/$STAGE/B" 2>&1 || true)
+            n=${GITHUB_RUN_ID}_${GITHUB_RUN_ATTEMPT}
+            OUT=$(cd /tmp && "$GITHUB_WORKSPACE/code/A/.venv/bin/python" -I "$GITHUB_WORKSPACE/code/check_batch.py" --stage "$STAGE" "$PILOT_LOGS/$STAGE/A" "$PILOT_LOGS/$STAGE/B" 2>&1 || true)
             mapfile -t CMDS < <(printf '%s\n' "$OUT" | sed -n "s/^  \[$STAGE\] \(.*\)$/\1/p")
             [[ ${#CMDS[@]} -gt 0 ]] || { echo "nothing to resume"; printf '%s\n' "$OUT"; exit 2; }
             for c in "${CMDS[@]}"; do
@@ -127,6 +144,10 @@ jobs:
           "$GITHUB_WORKSPACE/code/A/.venv/bin/python" -I "$GITHUB_WORKSPACE/code/check_batch.py" "${ARGS[@]}" "$F/A" "$F/B" > "$PILOT_LOGS/${STAGE}_check_batch.txt" 2>&1 || true
           "$GITHUB_WORKSPACE/code/A/.venv/bin/python" -I "$GITHUB_WORKSPACE/code/check_record.py" "$F/A" "$F/B" > "$PILOT_LOGS/${STAGE}_check_record.txt" 2>&1 || true
           cat "$PILOT_LOGS/${STAGE}_check_batch.txt"; tail -3 "$PILOT_LOGS/${STAGE}_check_record.txt"
+          if [[ -n "$THROTTLED" ]]; then
+            grep -Fxq 'RESULT: OK' "$PILOT_LOGS/${STAGE}_check_batch.txt"
+            grep -Fxq 'episodes checked: 10, with differences: 0' "$PILOT_LOGS/${STAGE}_check_record.txt"
+          fi
       - name: Commit logs
         if: always()
         run: |
@@ -136,7 +157,7 @@ jobs:
           for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 10; done
           exit 1
       - name: Next batch (chain)
-        if: success() && inputs.chain == 'true' && startsWith(inputs.stage, 'batch') && inputs.stage != 'batch10'
+        if: success() && inputs.throttled == '' && inputs.chain == 'true' && startsWith(inputs.stage, 'batch') && inputs.stage != 'batch10'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -147,7 +168,7 @@ jobs:
           echo "starting $NEXT"
           gh workflow run run.yml --ref main -f stage="$NEXT" -f mode=start -f chain=true
       - name: Notify owner (issue)
-        if: always() && startsWith(inputs.stage, 'batch')
+        if: always() && inputs.throttled == '' && startsWith(inputs.stage, 'batch')
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
