@@ -1,0 +1,42 @@
+Runs (folder: latest log status, logs, episodes selected / expected):
+  batch08/A: success, 1 log(s), 5/5
+  batch08/B: success, 1 log(s), 5/5
+
+Completeness of batch stages ['batch08']: OK
+
+Retry conflicts and final format errors: none
+
+stage      lim arm  ep start end           excluded     score scorer  txt msgs refuse1  rejects  error
+batch08    220 A     1 02:17 time_up                       13     13    3  203            
+batch08    220 A     2 02:52 time_up                       12     12    2  160          {'choice_multi_first_taken': 1}  
+batch08    220 A     3 03:20 time_up                       15     15    2  185            
+batch08    220 A     4 03:52 time_up                       14     14   17  220 yes      {'choice_multi_first_taken': 2}  
+batch08    220 A     5 04:31 time_up                       11     11    2  205            
+batch08    220 B     1 02:17 time_up                        8      8    2  205            
+batch08    220 B     2 02:54 time_up                       13     13    1  201            
+batch08    220 B     3 03:31 time_up                       14     14    5  208          {'choice_multi_first_taken': 1}  
+batch08    220 B     4 04:02 time_up                       15     15    5  206          {'choice_multi_first_taken': 1}  
+batch08    220 B     5 04:40 time_up                       11     11    3  194          {'choice_multi_first_taken': 1}  
+
+Per arm (arm from the folder name):
+  A: episodes 5, kept 5, excluded {}; ends {'time_up': 5}; helper rejects {'choice_multi_first_taken': 3}; kept episodes where the scorer differs from the record: 0
+  B: episodes 5, kept 5, excluded {}; ends {'time_up': 5}; helper rejects {'choice_multi_first_taken': 3}; kept episodes where the scorer differs from the record: 0
+
+Acceptance per batch (protocol section 7: complete, no conflicts, all 10 episodes kept):
+  batch08: PASS; filled A 5/5, B 5/5; excluded A 0, B 0
+
+Spend over all paid attempts (10 attempts, deduplicated by sample uuid):
+  estimate from logs: $15.17 (Haiku 4.5 Bedrock prices; models without a price: none)
+  reserve $0.00 until the AWS bill is reconciled (estimate, not a maximum):
+  Stop rule: last confirmed balance - spend not yet on the bill - reserve - next batch >= $5.
+Tokens per model (fresh_in + cache_read = prompt tokens; out includes reasoning):
+{
+ "bedrock/global.anthropic.claude-haiku-4-5-20251001-v1:0": {
+  "fresh_in": 530516,
+  "cache_read": 56942302,
+  "cache_write": 3116540,
+  "out": 1009565
+ }
+}
+
+RESULT: OK
