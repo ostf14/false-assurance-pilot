@@ -1,0 +1,63 @@
+name: Bedrock quota probe
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  probe:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Send one Haiku 4.5 Converse request
+        env:
+          AWS_BEARER_TOKEN_BEDROCK: ${{ secrets.AWS_BEARER_TOKEN_BEDROCK }}
+        shell: python
+        run: |
+          import http.client
+          import json
+          import os
+          import sys
+          from urllib.parse import quote
+
+          token = os.environ.get("AWS_BEARER_TOKEN_BEDROCK")
+          if not token:
+              sys.exit("Missing Bedrock token")
+          model = "global.anthropic.claude-haiku-4-5-20251001-v1:0"
+          body = json.dumps({
+              "messages": [{"role": "user", "content": [{"text": "Hi"}]}],
+              "inferenceConfig": {"maxTokens": 1},
+          })
+          conn = http.client.HTTPSConnection("bedrock-runtime.us-east-1.amazonaws.com", timeout=30)
+          try:
+              conn.request("POST", f"/model/{quote(model, safe='')}/converse", body, {
+                  "Authorization": "Bearer " + token,
+                  "Content-Type": "application/json",
+              })
+              response = conn.getresponse()
+              status = response.status
+              raw = response.read()
+          except (OSError, ValueError, http.client.HTTPException) as exc:
+              sys.exit("Request failed: " + type(exc).__name__)
+          finally:
+              conn.close()
+
+          print("Bedrock HTTP", status, flush=True)
+          try:
+              data = json.loads(raw)
+          except ValueError:
+              sys.exit("No JSON response")
+          if status == 200 and "output" in data:
+              usage = data.get("usage", {})
+              print("Probe accepted. Input tokens:", usage.get("inputTokens"),
+                    "Output tokens:", usage.get("outputTokens"))
+          elif status == 429:
+              message = str(data.get("message", "")).lower()
+              if "tokens per day" in message or "daily token" in message:
+                  sys.exit("Daily token quota exhausted")
+              sys.exit("Throttled. Daily quota status unknown")
+          elif status in (401, 403):
+              sys.exit("Access denied. Daily quota status unknown")
+          else:
+              sys.exit("Unexpected response. Daily quota status unknown")
