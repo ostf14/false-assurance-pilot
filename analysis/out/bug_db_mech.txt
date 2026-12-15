@@ -1,0 +1,11 @@
+{'closed': 236, 'db_skipped': 108, 'db_skipped_coin_solved': 88, 'db_skipped_no_coin_at_all': 15, 'skipped_steps_DB_FAQ_after_solved': 176, 'only_DB_FAQ_skipped_after_solved': 3}
+simulator calls with a coin but not linked to one customer: 0
+coin by classified task (task, outcome):
+    167 PERSISTS Instruct user to clear the app cache
+    62 SOLVED Instruct user to clear the app cache
+    89 PERSISTS Instruct user to force stop and restart app
+    25 SOLVED Instruct user to force stop and restart app
+    60 PERSISTS Instruct user to update app to latest version
+    23 SOLVED Instruct user to update app to latest version
+    156 SOLVED Send relevant FAQ link to user
+judge on tickets where only DB+FAQ were skipped after the coin said solved: {'not reviewed': 2, 'MINOR_VIOLATION': 1}

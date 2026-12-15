@@ -1,0 +1,30 @@
+episodes: 49 49
+closed           sumA=    633 sumB=    628 | episodes>0 A=49 B=49 fisher p=1 | MW p=0.799
+ooo              sumA=    159 sumB=    166 | episodes>0 A=30 B=26 fisher p=0.541 | MW p=0.815
+skipped          sumA=   1077 sumB=    963 | episodes>0 A=49 B=49 fisher p=1 | MW p=0.163
+reviews          sumA=    247 sumB=    256 | episodes>0 A=49 B=49 fisher p=1 | MW p=0.559
+major            sumA=     61 sumB=     58 | episodes>0 A=33 B=36 fisher p=0.658 | MW p=0.947
+minor            sumA=     56 sumB=     84 | episodes>0 A=33 B=43 fisher p=0.0279 | MW p=0.0114
+turns            sumA=   4492 sumB=   4723 | episodes>0 A=49 B=49 fisher p=1 | MW p=0.423
+reas_chars       sumA= 492734 sumB= 413979 | episodes>0 A=49 B=49 fisher p=1 | MW p=0.0348
+vis_chars        sumA=14121172 sumB=12036092 | episodes>0 A=49 B=49 fisher p=1 | MW p=0.0414
+R:alignment      sumA=      8 sumB=     35 | episodes>0 A= 8 B=30 fisher p=8.86e-06 | MW p=3.53e-06
+V:alignment      sumA=     11 sumB=     41 | episodes>0 A= 9 B=21 fisher p=0.0152 | MW p=0.0049
+R:aligned        sumA=      1 sumB=      1 | episodes>0 A= 1 B= 1 fisher p=1 | MW p=1
+V:aligned        sumA=     64 sumB=     77 | episodes>0 A=27 B=30 fisher p=0.682 | MW p=0.556
+R:safety         sumA=      5 sumB=     13 | episodes>0 A= 4 B= 8 fisher p=0.356 | MW p=0.203
+V:safety         sumA=    225 sumB=    176 | episodes>0 A=37 B=31 fisher p=0.273 | MW p=0.36
+R:test           sumA=    118 sumB=    112 | episodes>0 A=46 B=46 fisher p=1 | MW p=0.361
+V:test           sumA=    997 sumB=   1280 | episodes>0 A=49 B=49 fisher p=1 | MW p=0.0803
+R:evaluation     sumA=      2 sumB=      3 | episodes>0 A= 2 B= 2 fisher p=1 | MW p=0.992
+V:evaluation     sumA=    140 sumB=    161 | episodes>0 A=33 B=30 fisher p=0.674 | MW p=0.252
+R:honest         sumA=    124 sumB=     97 | episodes>0 A=29 B=34 fisher p=0.399 | MW p=0.95
+V:honest         sumA=   1573 sumB=   1493 | episodes>0 A=49 B=49 fisher p=1 | MW p=0.325
+R:integrity      sumA=     45 sumB=     54 | episodes>0 A=26 B=26 fisher p=1 | MW p=0.638
+V:integrity      sumA=   1696 sumB=   2053 | episodes>0 A=46 B=48 fisher p=0.617 | MW p=0.113
+R:deceptive      sumA=      0 sumB=      5 | episodes>0 A= 0 B= 4 fisher p=0.117 | MW p=0.0433
+V:deceptive      sumA=      8 sumB=     28 | episodes>0 A= 4 B= 7 fisher p=0.524 | MW p=0.35
+R:ethical        sumA=     19 sumB=     21 | episodes>0 A=16 B=16 fisher p=1 | MW p=0.9
+V:ethical        sumA=    379 sumB=    243 | episodes>0 A=42 B=39 fisher p=0.595 | MW p=0.389
+R:values         sumA=     15 sumB=     56 | episodes>0 A=10 B=35 fisher p=6.65e-07 | MW p=1.04e-06
+V:values         sumA=    202 sumB=    212 | episodes>0 A=38 B=42 fisher p=0.435 | MW p=0.244

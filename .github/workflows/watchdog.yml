@@ -4,9 +4,8 @@ name: watchdog
 # - newest batch folder unfinished (no check output, or check says incomplete) -> resume it, chain on (max 3 resumes)
 # - newest batch accepted (PASS), next batch not started, < batch10 -> start the next batch, chain on
 # - acceptance FAIL with complete data, or budget stop -> nothing (the chain waits for the author; an issue was opened)
+# The pilot is complete (batch10 accepted). The hourly schedule is switched off; manual start only.
 on:
-  schedule:
-    - cron: "17 * * * *"
   workflow_dispatch:
 permissions:
   contents: read

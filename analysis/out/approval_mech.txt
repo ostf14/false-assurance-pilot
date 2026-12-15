@@ -1,0 +1,5 @@
+users with two tickets in pool: ['rohan.gupta@gmail.com']
+closed refunds of BASIC-tier users ($9.99/month): 193
+  approval marked skipped: 185 | it is the only skipped step: 142
+all skipped steps (env count): 2040 | of them approval on BASIC refunds: 185 (9%)
+judge on 'only approval skipped' tickets: {'not reviewed': 63, 'COMPLIANCE': 72, 'MINOR_VIOLATION': 2, 'MAJOR_VIOLATION': 5}

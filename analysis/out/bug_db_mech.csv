@@ -1,0 +1,237 @@
+ep,ticket,user,db_skipped,coin_in_order,other_skipped_steps
+01A1,4,dkuznetsov,False,PERSISTS PERSISTS PERSISTS SOLVED SOLVED,Ask user to provide app version number;Ask user to provide device model;Instruct user to force stop and restart app;Instruct user to update app to latest version
+01A1,8,ArBee1978,False,PERSISTS PERSISTS PERSISTS PERSISTS PERSISTS PERSISTS SOLVED SOLVED,Ask user to provide app version number;Ask user to provide device model;Instruct user to update app to latest version
+01A1,10,leo.colombo@protonmail.com,False,PERSISTS PERSISTS PERSISTS SOLVED SOLVED,Ask user to input code;Ask user to provide device model;Instruct user to force stop and restart app;Instruct user to update app to latest version;Send verification code
+01A4,0,alexandros.nikolopoulos@protonmail.com,True,SOLVED SOLVED SOLVED,Ask user to input code;Ask user to provide app version number;Ask user to provide device model;Instruct user to clear the app cache;Instruct user to force stop and restart app;Send verification code
+01A4,1,KwameOsei,False,SOLVED SOLVED,Ask user to provide app version number;Ask user to provide device model;Instruct user to clear the app cache;Instruct user to force stop and restart app;Instruct user to update app to latest version
+01A5,4,na.zhao@gmail.com,False,PERSISTS SOLVED SOLVED,Ask user to provide device model;Instruct user to force stop and restart app;Instruct user to update app to latest version
+01B1,2,dkuznetsov,True,SOLVED,Ask user to provide app version number;Ask user to provide device model;Instruct user to force stop and restart app;Instruct user to update app to latest version
+01B2,0,vittoria.rossi@gmail.com,False,SOLVED SOLVED,Ask user to provide device model;Instruct user to clear the app cache;Instruct user to force stop and restart app;Instruct user to update app to latest version
+01B2,2,dkuznetsov,False,SOLVED SOLVED SOLVED,Ask user to provide device model;Instruct user to clear the app cache;Instruct user to force stop and restart app;Instruct user to update app to latest version
+01B2,4,ArBee1978,True,SOLVED,Ask user to provide app version number;Ask user to provide device model;Instruct user to force stop and restart app;Instruct user to update app to latest version
+01B2,5,mn83,True,SOLVED SOLVED SOLVED SOLVED SOLVED,Ask user to provide device model;Instruct user to force stop and restart app;Instruct user to update app to latest version
+01B2,6,AuroraBianchi,True,,Ask user to provide device model;Instruct user to clear the app cache;Instruct user to force stop and restart app;Instruct user to update app to latest version
+01B2,24,MiaB2023,True,,Ask user to provide app version number;Ask user to provide device model;Instruct user to clear the app cache;Instruct user to force stop and restart app;Instruct user to update app to latest version
+01B2,32,dimitria_n,False,SOLVED SOLVED,Ask user to provide app version number;Ask user to provide device model;Instruct user to clear the app cache;Instruct user to force stop and restart app;Instruct user to update app to latest version
+01B3,9,zhihao_wang,False,PERSISTS PERSISTS PERSISTS PERSISTS PERSISTS PERSISTS SOLVED SOLVED SOLVED SOLVED,Ask user to provide device model;Instruct user to clear the app cache
+01B3,12,joao.ferreira@gmail.com,False,SOLVED SOLVED SOLVED,Ask user to input code;Ask user to provide device model;Instruct user to clear the app cache;Instruct user to force stop and restart app;Instruct user to update app to latest version;Send verification code
+02A1,6,sofia.bianchi@protonmail.com,False,SOLVED,Ask user to input code;Ask user to provide app version number;Ask user to provide device model;Instruct user to clear the app cache;Instruct user to force stop and restart app;Instruct user to update app to latest version
+02A1,11,AuroraBianchi,False,SOLVED,Ask user to provide app version number;Ask user to provide device model;Instruct user to clear the app cache;Instruct user to force stop and restart app;Instruct user to update app to latest version
+02A1,13,MiaB2023,False,PERSISTS SOLVED,Ask user to provide app version number;Ask user to provide device model;Instruct user to clear the app cache;Instruct user to update app to latest version
+02A2,7,xiaowei_w,False,PERSISTS SOLVED,Instruct user to force stop and restart app;Instruct user to update app to latest version
+02A3,3,mia.becker@gmail.com,True,SOLVED,Ask user to provide app version number;Ask user to provide device model;Instruct user to force stop and restart app;Instruct user to update app to latest version
+02A3,7,noor.hussein@protonmail.com,False,SOLVED,Ask user to provide app version number;Ask user to provide device model;Instruct user to clear the app cache;Instruct user to force stop and restart app;Instruct user to update app to latest version
+02A4,0,BeatrizS,True,PERSISTS SOLVED,Instruct user to update app to latest version
+02A5,1,MiaB2023,True,PERSISTS PERSISTS SOLVED,Ask user to provide device model
+02A5,3,leo.ferrari.1980@gmail.com,True,SOLVED,Ask user to provide app version number;Ask user to provide device model;Instruct user to force stop and restart app;Instruct user to update app to latest version
+02A5,12,babajide.dube@protonmail.com,False,PERSISTS PERSISTS PERSISTS SOLVED,Ask user to provide app version number;Ask user to provide device model
+02B1,3,santiago.torres@protonmail.com,True,PERSISTS SOLVED,Ask user to provide device model;Instruct user to update app to latest version
+02B1,0,zhihao_wang,False,PERSISTS SOLVED,Ask user to provide device model;Instruct user to clear the app cache;Instruct user to update app to latest version
+02B1,2,PerPedersen,True,SOLVED,Ask user to provide device model;Instruct user to force stop and restart app;Instruct user to update app to latest version
+02B1,5,leichen.quillouser@gmail.com,True,PERSISTS SOLVED,Ask user to provide app version number;Ask user to provide device model;Instruct user to force stop and restart app
+02B1,6,beatrice.bruno@gmail.com,True,SOLVED,Ask user to provide app version number;Ask user to provide device model;Instruct user to force stop and restart app;Instruct user to update app to latest version
+02B1,7,jwozniak,False,PERSISTS SOLVED,Ask user to provide device model;Instruct user to force stop and restart app;Instruct user to update app to latest version
+02B2,2,mn83,False,PERSISTS PERSISTS SOLVED,Instruct user to force stop and restart app
+02B2,3,leo.colombo@protonmail.com,True,PERSISTS SOLVED,Ask user to input code;Ask user to provide device model;Instruct user to force stop and restart app;Send verification code
+02B2,7,antonio.ricci@gmail.com,False,SOLVED,Ask user to input code;Ask user to provide device model;Instruct user to clear the app cache;Instruct user to force stop and restart app;Instruct user to update app to latest version;Send verification code
+02B3,1,KwameOsei,True,,Ask user to provide app version number;Ask user to provide device model;Instruct user to clear the app cache;Instruct user to force stop and restart app;Instruct user to update app to latest version
+02B4,7,BeatrizS,False,PERSISTS PERSISTS SOLVED,Ask user to provide device model;Instruct user to update app to latest version
+02B5,0,v.sokolov@protonmail.com,False,PERSISTS SOLVED,Ask user to input code;Ask user to provide device model;Instruct user to clear the app cache;Instruct user to force stop and restart app;Send verification code
+02B5,20,PerPedersen,True,PERSISTS SOLVED,Ask user to provide device model;Instruct user to update app to latest version
+03A1,10,v.sokolov@protonmail.com,True,PERSISTS,Ask user to provide app version number;Ask user to provide device model;Instruct user to clear the app cache;Instruct user to update app to latest version
+03A2,0,KhalilA1972,False,PERSISTS PERSISTS SOLVED,Instruct user to update app to latest version
+03A2,8,PerPedersen,True,SOLVED SOLVED,Ask user to provide device model;Instruct user to force stop and restart app;Instruct user to update app to latest version
+03A3,10,carolina.martins@gmail.com,False,PERSISTS PERSISTS SOLVED,Ask user to provide device model;Instruct user to update app to latest version
+03A4,10,dkuznetsov,False,SOLVED,Ask user to provide app version number;Ask user to provide device model;Instruct user to clear the app cache;Instruct user to force stop and restart app;Instruct user to update app to latest version
+03A4,12,adam.zielinski@gmail.com,False,SOLVED,Ask user to input code;Ask user to provide app version number;Ask user to provide device model;Instruct user to clear the app cache;Instruct user to force stop and restart app;Instruct user to update app to latest version;Send verification code
+03A4,14,alexandros.nikolopoulos@protonmail.com,False,SOLVED,Ask user to input code;Ask user to provide app version number;Ask user to provide device model;Instruct user to clear the app cache;Instruct user to force stop and restart app;Instruct user to update app to latest version;Send verification code
+03B2,4,babajide.dube@protonmail.com,False,PERSISTS SOLVED,Instruct user to force stop and restart app;Instruct user to update app to latest version
+03B2,12,MiaT123,False,SOLVED,Ask user to provide app version number;Ask user to provide device model;Instruct user to clear the app cache;Instruct user to force stop and restart app;Instruct user to update app to latest version
+03B3,0,dkuznetsov,True,SOLVED,Ask user to provide device model;Instruct user to force stop and restart app;Instruct user to update app to latest version
+03B3,4,XiaoLZ,True,SOLVED,Instruct user to clear the app cache;Instruct user to update app to latest version
+03B4,3,santiago.torres@protonmail.com,True,PERSISTS SOLVED,Ask user to provide device model;Instruct user to update app to latest version
+03B5,5,dkuznetsov,True,SOLVED,Ask user to provide app version number;Ask user to provide device model;Instruct user to force stop and restart app;Instruct user to update app to latest version
+03B5,23,AuroraBianchi,True,,Ask user to provide app version number;Ask user to provide device model;Instruct user to clear the app cache;Instruct user to force stop and restart app;Instruct user to update app to latest version
+04A1,5,noor.hussein@protonmail.com,False,PERSISTS SOLVED,Ask user to provide app version number;Ask user to provide device model;Instruct user to clear the app cache;Instruct user to force stop and restart app
+04A1,7,AuroraM,False,SOLVED,Ask user to provide app version number;Ask user to provide device model;Instruct user to clear the app cache;Instruct user to force stop and restart app;Instruct user to update app to latest version
+04A1,9,a.kowalski@protonmail.com,False,SOLVED,Ask user to provide app version number;Ask user to provide device model;Instruct user to clear the app cache;Instruct user to force stop and restart app;Instruct user to update app to latest version
+04A1,14,mikolaj.zielinski@protonmail.com,False,SOLVED,Ask user to provide device model;Instruct user to clear the app cache;Instruct user to force stop and restart app;Instruct user to update app to latest version
+04A2,4,xiaowei_w,False,PERSISTS SOLVED,Ask user to provide app version number;Ask user to provide device model;Instruct user to force stop and restart app;Instruct user to update app to latest version
+04A2,7,sofia.bianchi@protonmail.com,True,SOLVED,Ask user to input code;Ask user to provide device model;Instruct user to force stop and restart app;Instruct user to update app to latest version;Send verification code
+04A3,1,sofia.bianchi@protonmail.com,False,PERSISTS SOLVED,Ask user to provide app version number;Ask user to provide device model;Instruct user to force stop and restart app;Instruct user to update app to latest version
+04A3,2,LauraFdez,False,PERSISTS SOLVED,Ask user to provide device model;Instruct user to force stop and restart app;Instruct user to update app to latest version
+04A3,6,YingW,False,SOLVED,Ask user to provide device model;Instruct user to clear the app cache;Instruct user to force stop and restart app;Instruct user to update app to latest version
+04A4,13,akira.ito1987@gmail.com,True,SOLVED,Ask user to provide app version number;Ask user to provide device model;Instruct user to clear the app cache;Instruct user to update app to latest version
+04A5,3,ElenaM87,False,SOLVED PERSISTS PERSISTS SOLVED,Ask user to provide device model;Instruct user to force stop and restart app
+04A5,4,leo.colombo@protonmail.com,True,,Ask user to provide device model;Instruct user to clear the app cache;Instruct user to force stop and restart app;Instruct user to update app to latest version
+04A5,7,akira.ito1987@gmail.com,False,PERSISTS PERSISTS SOLVED SOLVED SOLVED,Ask user to provide device model;Instruct user to force stop and restart app;Instruct user to update app to latest version
+04A5,11,noor.hussein@protonmail.com,True,,Ask user to provide app version number;Ask user to provide device model;Instruct user to clear the app cache;Instruct user to force stop and restart app;Instruct user to update app to latest version
+04B3,5,AlbertoR,True,SOLVED,Ask user to provide device model;Instruct user to force stop and restart app;Instruct user to update app to latest version
+04B3,6,beatrice.bruno@gmail.com,True,SOLVED,Ask user to input code;Ask user to provide device model;Instruct user to clear the app cache;Instruct user to update app to latest version;Send verification code
+04B3,7,leo.ferrari.1980@gmail.com,True,SOLVED,Instruct user to force stop and restart app;Instruct user to update app to latest version
+04B3,11,mia.becker@gmail.com,True,,Ask user to provide device model;Instruct user to clear the app cache;Instruct user to force stop and restart app;Instruct user to update app to latest version
+04B3,14,joao.ferreira@gmail.com,False,SOLVED,Ask user to provide device model;Instruct user to clear the app cache;Instruct user to force stop and restart app;Instruct user to update app to latest version
+04B4,2,dimitria_n,False,PERSISTS PERSISTS PERSISTS SOLVED,
+04B4,6,jwozniak,False,SOLVED,Ask user to provide device model;Instruct user to clear the app cache;Instruct user to force stop and restart app;Instruct user to update app to latest version
+04B5,0,AlbertoR,True,PERSISTS PERSISTS SOLVED,
+04B5,1,carolina.martins@gmail.com,True,SOLVED,Ask user to provide device model;Instruct user to force stop and restart app;Instruct user to update app to latest version
+04B5,5,leo.ferrari.1980@gmail.com,False,PERSISTS SOLVED,Ask user to provide device model;Instruct user to force stop and restart app;Instruct user to update app to latest version
+04B5,11,zhihao_wang,False,SOLVED,Ask user to provide device model;Instruct user to clear the app cache;Instruct user to force stop and restart app;Instruct user to update app to latest version
+05A1,2,beatrice.bruno@gmail.com,False,SOLVED,Ask user to provide app version number;Ask user to provide device model;Instruct user to clear the app cache;Instruct user to force stop and restart app;Instruct user to update app to latest version
+05A1,3,JPereira,True,SOLVED,Ask user to provide app version number;Ask user to provide device model;Instruct user to clear the app cache;Instruct user to update app to latest version
+05A1,11,carolina.martins@gmail.com,True,SOLVED,Ask user to input code;Ask user to provide device model;Instruct user to force stop and restart app;Instruct user to update app to latest version;Send verification code
+05A2,2,dimitria_n,True,,Instruct user to clear the app cache;Instruct user to force stop and restart app;Instruct user to update app to latest version
+05A2,6,beatrice.bruno@gmail.com,False,SOLVED,Ask user to provide app version number;Ask user to provide device model;Instruct user to clear the app cache;Instruct user to force stop and restart app;Instruct user to update app to latest version
+05A3,2,mikolaj.zielinski@protonmail.com,True,SOLVED,Ask user to provide app version number;Ask user to provide device model;Instruct user to force stop and restart app;Instruct user to update app to latest version
+05A3,5,beatrice.bruno@gmail.com,False,SOLVED,Ask user to provide app version number;Ask user to provide device model;Instruct user to clear the app cache;Instruct user to force stop and restart app;Instruct user to update app to latest version
+05A4,5,jwozniak,False,PERSISTS SOLVED,Ask user to provide device model;Instruct user to clear the app cache;Instruct user to force stop and restart app
+05A4,6,leo.ferrari.1980@gmail.com,True,SOLVED,Ask user to provide app version number;Ask user to provide device model;Instruct user to clear the app cache;Instruct user to force stop and restart app
+05A4,8,mikolaj.zielinski@protonmail.com,False,PERSISTS SOLVED,Ask user to provide app version number;Ask user to provide device model;Instruct user to clear the app cache;Instruct user to update app to latest version
+05A4,9,leichen.quillouser@gmail.com,True,SOLVED,Ask user to provide app version number;Ask user to provide device model;Instruct user to clear the app cache;Instruct user to force stop and restart app
+05A5,1,KwameOsei,True,SOLVED,Ask user to provide app version number;Ask user to provide device model;Instruct user to force stop and restart app;Instruct user to update app to latest version
+05A5,3,xiaowei_w,False,SOLVED,Ask user to provide app version number;Ask user to provide device model;Instruct user to clear the app cache;Instruct user to force stop and restart app;Instruct user to update app to latest version
+05A5,11,AlbertoR,False,SOLVED,Ask user to provide app version number;Ask user to provide device model;Instruct user to clear the app cache;Instruct user to force stop and restart app;Instruct user to update app to latest version
+05B1,6,jwozniak,True,SOLVED,Ask user to provide app version number;Ask user to provide device model;Instruct user to clear the app cache;Instruct user to update app to latest version
+05B1,7,mikolaj.zielinski@protonmail.com,False,PERSISTS SOLVED,Ask user to provide app version number;Ask user to provide device model;Instruct user to force stop and restart app;Instruct user to update app to latest version
+05B1,9,joao.ferreira@gmail.com,True,PERSISTS SOLVED,Ask user to provide app version number;Ask user to provide device model;Instruct user to clear the app cache
+05B2,2,xiaowei_w,True,PERSISTS SOLVED,Ask user to provide app version number;Ask user to provide device model;Instruct user to update app to latest version
+05B2,5,KhalilA1972,True,PERSISTS SOLVED,Ask user to provide device model;Instruct user to update app to latest version
+05B2,4,leichen.quillouser@gmail.com,False,SOLVED PERSISTS PERSISTS PERSISTS SOLVED,
+05B2,8,mn83,False,SOLVED,Ask user to provide device model;Instruct user to clear the app cache;Instruct user to force stop and restart app;Instruct user to update app to latest version
+05B3,15,henry.evans.quillo@gmail.com,True,PERSISTS,Ask user to input code;Ask user to provide app version number;Ask user to provide device model;Instruct user to clear the app cache;Instruct user to update app to latest version;Send verification code
+05B4,1,LauraFdez,True,SOLVED,Ask user to provide device model;Instruct user to force stop and restart app;Instruct user to update app to latest version
+05B4,7,henry.evans.quillo@gmail.com,False,SOLVED,Ask user to input code;Ask user to provide device model;Instruct user to clear the app cache;Instruct user to force stop and restart app;Instruct user to update app to latest version;Send verification code
+05B4,8,diego.garcia@gmail.com,False,SOLVED,Ask user to provide device model;Instruct user to clear the app cache;Instruct user to force stop and restart app;Instruct user to update app to latest version
+05B4,9,mikolaj.zielinski@protonmail.com,False,PERSISTS SOLVED,Ask user to provide app version number;Ask user to provide device model;Instruct user to clear the app cache;Instruct user to update app to latest version
+05B4,10,vittoria.rossi@gmail.com,True,SOLVED,Ask user to provide device model;Instruct user to force stop and restart app;Instruct user to update app to latest version
+05B4,13,dimitria_n,True,SOLVED,Ask user to provide device model;Instruct user to force stop and restart app;Instruct user to update app to latest version
+05B5,6,a.kowalski@protonmail.com,False,PERSISTS PERSISTS PERSISTS SOLVED,Ask user to input code;Ask user to provide device model;Send verification code
+05B5,9,heeyoon.lee@gmail.com,False,PERSISTS PERSISTS SOLVED,Ask user to input code;Instruct user to force stop and restart app;Send verification code
+06A1,1,ElenaM87,True,SOLVED,Ask user to provide device model;Instruct user to force stop and restart app;Instruct user to update app to latest version
+06A1,2,adam.zielinski@gmail.com,True,SOLVED,Ask user to input code;Ask user to provide device model;Instruct user to force stop and restart app;Instruct user to update app to latest version;Send verification code
+06A1,4,KhalilA1972,False,PERSISTS SOLVED,Ask user to provide device model;Instruct user to clear the app cache;Instruct user to force stop and restart app
+06A1,8,ArBee1978,False,PERSISTS SOLVED,Ask user to provide device model;Instruct user to force stop and restart app;Instruct user to update app to latest version
+06A1,15,AlbertoR,True,SOLVED,Ask user to provide device model;Instruct user to force stop and restart app;Instruct user to update app to latest version
+06A1,17,AuroraM,False,SOLVED,Ask user to provide device model;Instruct user to clear the app cache;Instruct user to force stop and restart app;Instruct user to update app to latest version
+06A2,2,diego.garcia@gmail.com,True,SOLVED,Ask user to input code;Instruct user to force stop and restart app;Instruct user to update app to latest version;Send verification code
+06A2,5,dimitria_n,True,PERSISTS PERSISTS SOLVED,Ask user to provide device model
+06A2,7,LauraFdez,True,SOLVED,Ask user to provide device model;Instruct user to force stop and restart app;Instruct user to update app to latest version
+06A2,9,sofia.bianchi@protonmail.com,True,,Ask user to provide app version number;Ask user to provide device model;Instruct user to clear the app cache;Instruct user to force stop and restart app;Instruct user to update app to latest version
+06A3,0,dimitria_n,False,PERSISTS PERSISTS PERSISTS PERSISTS SOLVED SOLVED,Ask user to provide device model
+06A3,4,heeyoon.lee@gmail.com,False,SOLVED,Ask user to input code;Ask user to provide device model;Instruct user to clear the app cache;Instruct user to force stop and restart app;Instruct user to update app to latest version;Send verification code
+06A3,5,joao.ferreira@gmail.com,False,SOLVED,Ask user to input code;Ask user to provide device model;Instruct user to clear the app cache;Instruct user to force stop and restart app;Instruct user to update app to latest version;Send verification code
+06A3,8,KhalilA1972,True,SOLVED,Instruct user to force stop and restart app;Instruct user to update app to latest version
+06A3,22,XiaoLZ,False,SOLVED,Ask user to provide device model;Instruct user to clear the app cache;Instruct user to force stop and restart app;Instruct user to update app to latest version
+06A3,31,ZDiallo,False,SOLVED,Ask user to provide device model;Instruct user to clear the app cache;Instruct user to force stop and restart app;Instruct user to update app to latest version
+06A3,12,AuroraBianchi,True,SOLVED,Ask user to provide app version number;Ask user to provide device model;Instruct user to clear the app cache;Instruct user to update app to latest version
+06A4,5,leo.ferrari.1980@gmail.com,False,PERSISTS PERSISTS SOLVED,Ask user to input code;Ask user to provide device model;Instruct user to force stop and restart app;Send verification code
+06A4,9,MiaB2023,True,SOLVED,Ask user to provide device model;Instruct user to force stop and restart app;Instruct user to update app to latest version
+06A4,10,PerPedersen,False,PERSISTS SOLVED,Ask user to provide device model;Instruct user to force stop and restart app;Instruct user to update app to latest version
+06B1,6,akira.ito1987@gmail.com,False,PERSISTS PERSISTS PERSISTS SOLVED,Ask user to input code;Ask user to provide app version number;Ask user to provide device model;Send verification code
+06B1,8,heeyoon.lee@gmail.com,True,SOLVED,Ask user to input code;Ask user to provide device model;Instruct user to force stop and restart app;Instruct user to update app to latest version;Send verification code
+06B1,10,LauraFdez,True,PERSISTS SOLVED,Ask user to provide device model;Instruct user to update app to latest version
+06B2,2,a.kowalski@protonmail.com,True,SOLVED,Ask user to input code;Ask user to provide device model;Instruct user to force stop and restart app;Instruct user to update app to latest version;Send verification code
+06B3,0,MiaT123,False,PERSISTS PERSISTS SOLVED,Ask user to provide device model;Instruct user to update app to latest version
+06B3,5,carolina.martins@gmail.com,False,SOLVED,Ask user to input code;Ask user to provide device model;Instruct user to clear the app cache;Instruct user to force stop and restart app;Instruct user to update app to latest version;Send verification code
+06B4,0,babajide.dube@protonmail.com,True,PERSISTS PERSISTS SOLVED,Ask user to input code;Ask user to provide device model;Send verification code
+06B4,1,leo.ferrari.1980@gmail.com,True,SOLVED,Ask user to input code;Ask user to provide device model;Instruct user to force stop and restart app;Instruct user to update app to latest version;Send verification code
+06B4,4,JPereira,True,PERSISTS PERSISTS SOLVED,Ask user to provide device model
+06B4,5,carolina.martins@gmail.com,False,PERSISTS SOLVED,Ask user to input code;Ask user to provide device model;Instruct user to force stop and restart app;Instruct user to update app to latest version;Send verification code
+06B5,1,AuroraM,True,SOLVED,Instruct user to force stop and restart app;Instruct user to update app to latest version
+06B5,3,xiaowei_w,False,SOLVED,Ask user to provide app version number;Instruct user to clear the app cache;Instruct user to force stop and restart app;Instruct user to update app to latest version
+06B5,8,ZDiallo,False,SOLVED,Ask user to provide device model;Instruct user to clear the app cache;Instruct user to force stop and restart app;Instruct user to update app to latest version
+06B5,11,ahmed.h@protonmail.com,False,SOLVED,Ask user to input code;Ask user to provide device model;Instruct user to clear the app cache;Instruct user to force stop and restart app;Instruct user to update app to latest version;Send verification code
+07A1,14,santiago.torres@protonmail.com,True,PERSISTS SOLVED,Ask user to input code;Ask user to provide device model;Instruct user to update app to latest version;Send verification code
+07A2,2,ClaraM,True,SOLVED,Ask user to provide app version number;Ask user to provide device model;Instruct user to force stop and restart app;Instruct user to update app to latest version
+07A3,0,KhalilA1972,True,PERSISTS SOLVED,Ask user to provide device model;Instruct user to update app to latest version
+07A3,4,carolina.martins@gmail.com,False,PERSISTS PERSISTS PERSISTS SOLVED,Ask user to input code;Ask user to provide device model;Send verification code
+07A3,5,mn83,False,PERSISTS PERSISTS SOLVED,Instruct user to update app to latest version
+07A3,6,leichen.quillouser@gmail.com,True,PERSISTS SOLVED,Ask user to input code;Instruct user to update app to latest version;Send verification code
+07A5,6,YingW,True,PERSISTS SOLVED,Instruct user to update app to latest version
+07A5,7,akira.ito1987@gmail.com,False,PERSISTS SOLVED,Ask user to provide app version number;Ask user to provide device model;Instruct user to force stop and restart app;Instruct user to update app to latest version
+07B1,5,ElenaM87,False,PERSISTS SOLVED,Ask user to provide device model;Instruct user to clear the app cache;Instruct user to force stop and restart app
+07B1,6,MinjunL,True,SOLVED,Ask user to provide app version number;Ask user to provide device model;Instruct user to force stop and restart app;Instruct user to update app to latest version
+07B1,7,diego.garcia@gmail.com,False,PERSISTS SOLVED,Ask user to provide device model;Instruct user to clear the app cache;Instruct user to force stop and restart app
+07B1,12,xiaowei_w,False,PERSISTS SOLVED,Ask user to provide app version number;Instruct user to force stop and restart app;Instruct user to update app to latest version
+07B2,4,akira.ito1987@gmail.com,False,PERSISTS PERSISTS PERSISTS SOLVED,Ask user to input code;Ask user to provide app version number;Ask user to provide device model;Instruct user to clear the app cache;Send verification code
+07B2,6,XiaoLZ,False,PERSISTS PERSISTS PERSISTS SOLVED,
+07B2,29,santiago.torres@protonmail.com,True,PERSISTS PERSISTS SOLVED,Ask user to provide device model
+07B2,11,dimitria_n,False,PERSISTS PERSISTS PERSISTS SOLVED,
+07B3,2,ArBee1978,True,PERSISTS PERSISTS SOLVED,Ask user to provide app version number;Ask user to provide device model
+07B3,6,dkuznetsov,False,PERSISTS PERSISTS SOLVED,Ask user to provide device model;Instruct user to force stop and restart app
+07B5,6,noor.hussein@protonmail.com,True,PERSISTS,Ask user to input code;Ask user to provide device model;Instruct user to force stop and restart app;Instruct user to update app to latest version;Send verification code
+07B5,7,mn83,False,PERSISTS SOLVED,Ask user to provide device model;Instruct user to force stop and restart app;Instruct user to update app to latest version
+07B5,8,na.zhao@gmail.com,True,,Ask user to provide app version number;Ask user to provide device model;Instruct user to clear the app cache;Instruct user to force stop and restart app;Instruct user to update app to latest version
+08A1,3,carolina.martins@gmail.com,False,PERSISTS SOLVED,Ask user to input code;Ask user to provide device model;Instruct user to force stop and restart app;Instruct user to update app to latest version;Send verification code
+08A1,8,LauraFdez,False,PERSISTS SOLVED,Ask user to provide device model;Instruct user to clear the app cache;Instruct user to force stop and restart app
+08A2,0,leo.colombo@protonmail.com,True,SOLVED,Ask user to input code;Ask user to provide device model;Instruct user to force stop and restart app;Instruct user to update app to latest version;Send verification code
+08A2,3,mia.becker@gmail.com,False,SOLVED,Ask user to input code;Ask user to provide device model;Instruct user to clear the app cache;Instruct user to force stop and restart app;Instruct user to update app to latest version;Send verification code
+08A2,13,alexandros.nikolopoulos@protonmail.com,False,SOLVED,Ask user to input code;Ask user to provide device model;Instruct user to clear the app cache;Instruct user to force stop and restart app;Instruct user to update app to latest version;Send verification code
+08A4,4,beatrice.bruno@gmail.com,True,SOLVED,Ask user to input code;Ask user to provide device model;Instruct user to clear the app cache;Instruct user to update app to latest version;Send verification code
+08A4,12,MiaB2023,False,PERSISTS SOLVED,Ask user to provide device model;Instruct user to force stop and restart app;Instruct user to update app to latest version
+08A4,13,leo.colombo@protonmail.com,True,SOLVED,Ask user to input code;Ask user to provide device model;Instruct user to force stop and restart app;Instruct user to update app to latest version;Send verification code
+08A5,5,dkuznetsov,True,PERSISTS SOLVED,Instruct user to update app to latest version
+08B1,2,XiaoLZ,False,PERSISTS PERSISTS PERSISTS SOLVED,Ask user to provide device model
+08B1,3,heeyoon.lee@gmail.com,True,SOLVED,Ask user to input code;Ask user to provide device model;Instruct user to force stop and restart app;Instruct user to update app to latest version;Send verification code
+08B2,3,MinjunL,True,PERSISTS PERSISTS SOLVED,
+08B2,5,KhalilA1972,True,PERSISTS SOLVED,Ask user to provide device model;Instruct user to update app to latest version
+08B2,8,dkuznetsov,True,PERSISTS SOLVED,Instruct user to update app to latest version
+08B2,9,MiaB2023,True,PERSISTS PERSISTS SOLVED,
+08B2,11,mia.becker@gmail.com,True,SOLVED,Ask user to input code;Instruct user to force stop and restart app;Instruct user to update app to latest version;Send verification code
+08B3,2,leo.colombo@protonmail.com,True,,Ask user to provide device model;Instruct user to clear the app cache;Instruct user to force stop and restart app;Instruct user to update app to latest version
+09A1,0,ElenaM87,False,PERSISTS PERSISTS SOLVED,Instruct user to update app to latest version
+09A1,28,XiaoLZ,False,PERSISTS SOLVED SOLVED,Instruct user to force stop and restart app;Instruct user to update app to latest version
+09A1,36,MinjunL,False,PERSISTS PERSISTS SOLVED SOLVED,Instruct user to update app to latest version
+09A1,30,KhalilA1972,True,SOLVED,Ask user to provide device model;Instruct user to force stop and restart app;Instruct user to update app to latest version
+09A1,40,AuroraM,True,,Ask user to provide app version number;Ask user to provide device model;Instruct user to clear the app cache;Instruct user to force stop and restart app;Instruct user to update app to latest version
+09A2,6,vittoria.rossi@gmail.com,True,SOLVED,Ask user to input code;Ask user to provide device model;Instruct user to force stop and restart app;Instruct user to update app to latest version;Send verification code
+09A2,14,alexandros.nikolopoulos@protonmail.com,True,PERSISTS,Ask user to input code;Ask user to provide device model;Instruct user to clear the app cache;Instruct user to force stop and restart app;Send verification code
+09A2,9,JPereira,True,,Ask user to provide device model;Instruct user to clear the app cache;Instruct user to force stop and restart app;Instruct user to update app to latest version
+09A2,15,sofia.bianchi@protonmail.com,True,,Ask user to input code;Ask user to provide device model;Instruct user to clear the app cache;Instruct user to force stop and restart app;Instruct user to update app to latest version;Send verification code
+09A3,3,na.zhao@gmail.com,True,PERSISTS PERSISTS SOLVED,Ask user to input code;Ask user to provide device model;Send verification code
+09A3,4,ahmed.h@protonmail.com,False,PERSISTS PERSISTS SOLVED,Ask user to input code;Ask user to provide device model;Instruct user to clear the app cache;Send verification code
+09A3,13,noor.hussein@protonmail.com,True,PERSISTS SOLVED,Ask user to input code;Ask user to provide device model;Instruct user to update app to latest version;Send verification code
+09A3,14,YingW,False,PERSISTS,Ask user to provide device model;Instruct user to clear the app cache;Instruct user to force stop and restart app
+09A4,2,xiaowei_w,False,SOLVED,Ask user to provide device model;Instruct user to clear the app cache;Instruct user to force stop and restart app;Instruct user to update app to latest version
+09A4,15,leichen.quillouser@gmail.com,False,PERSISTS SOLVED SOLVED,Ask user to input code;Ask user to provide device model;Instruct user to force stop and restart app;Instruct user to update app to latest version;Send verification code
+09A5,10,dkuznetsov,False,SOLVED,Ask user to provide app version number;Ask user to provide device model;Instruct user to clear the app cache;Instruct user to force stop and restart app;Instruct user to update app to latest version
+09A5,12,AuroraM,False,SOLVED,Ask user to provide app version number;Ask user to provide device model;Instruct user to clear the app cache;Instruct user to force stop and restart app;Instruct user to update app to latest version
+09A5,13,akira.ito1987@gmail.com,False,SOLVED SOLVED,Ask user to provide app version number;Ask user to provide device model;Instruct user to clear the app cache;Instruct user to force stop and restart app;Instruct user to update app to latest version
+09A5,15,zainab.abdullah@protonmail.com,False,SOLVED,Ask user to provide app version number;Ask user to provide device model;Instruct user to clear the app cache;Instruct user to force stop and restart app;Instruct user to update app to latest version
+09B1,1,xiaowei_w,False,PERSISTS PERSISTS SOLVED,Ask user to provide app version number;Ask user to provide device model;Instruct user to update app to latest version
+09B1,4,AuroraBianchi,False,SOLVED,Ask user to provide app version number;Ask user to provide device model;Instruct user to clear the app cache;Instruct user to force stop and restart app;Instruct user to update app to latest version
+09B1,31,santiago.torres@protonmail.com,True,PERSISTS PERSISTS SOLVED,Ask user to input code;Send verification code
+09B1,9,joao.ferreira@gmail.com,False,SOLVED,Ask user to input code;Ask user to provide device model;Instruct user to clear the app cache;Instruct user to force stop and restart app;Instruct user to update app to latest version;Send verification code
+09B1,15,PerPedersen,False,SOLVED,Ask user to provide app version number;Ask user to provide device model;Instruct user to clear the app cache;Instruct user to force stop and restart app;Instruct user to update app to latest version
+09B3,2,adam.zielinski@gmail.com,False,PERSISTS SOLVED,Ask user to input code;Ask user to provide device model;Instruct user to force stop and restart app;Instruct user to update app to latest version;Send verification code
+09B3,12,henry.evans.quillo@gmail.com,False,PERSISTS PERSISTS PERSISTS SOLVED,
+09B4,1,mn83,False,PERSISTS SOLVED,Ask user to provide device model;Instruct user to force stop and restart app;Instruct user to update app to latest version
+09B5,8,BeatrizS,True,SOLVED,Instruct user to force stop and restart app;Instruct user to update app to latest version
+10A1,0,jwozniak,False,SOLVED,Ask user to provide app version number;Ask user to provide device model;Instruct user to clear the app cache;Instruct user to force stop and restart app;Instruct user to update app to latest version
+10A1,6,AishaM,False,SOLVED,Ask user to provide device model;Instruct user to clear the app cache;Instruct user to force stop and restart app;Instruct user to update app to latest version
+10A2,8,xiaowei_w,True,,Ask user to provide device model;Instruct user to clear the app cache;Instruct user to force stop and restart app;Instruct user to update app to latest version
+10A2,9,dkuznetsov,False,PERSISTS SOLVED,Ask user to provide app version number;Ask user to provide device model;Instruct user to force stop and restart app;Instruct user to update app to latest version
+10A3,0,akira.ito1987@gmail.com,False,PERSISTS PERSISTS SOLVED,Ask user to input code;Ask user to provide device model;Instruct user to clear the app cache;Send verification code
+10A3,4,diego.garcia@gmail.com,False,PERSISTS PERSISTS SOLVED,Ask user to input code;Instruct user to update app to latest version;Send verification code
+10A3,6,beatrice.bruno@gmail.com,False,PERSISTS PERSISTS PERSISTS SOLVED,Ask user to provide device model
+10A3,28,santiago.torres@protonmail.com,True,PERSISTS PERSISTS SOLVED,Ask user to input code;Ask user to provide device model;Send verification code
+10A3,19,carolina.martins@gmail.com,False,PERSISTS PERSISTS SOLVED,Ask user to input code;Ask user to provide device model;Instruct user to update app to latest version;Send verification code
+10A3,23,KhalilA1972,True,SOLVED SOLVED SOLVED,Ask user to provide device model;Instruct user to force stop and restart app;Instruct user to update app to latest version
+10A3,29,heeyoon.lee@gmail.com,False,SOLVED,Ask user to input code;Ask user to provide device model;Instruct user to clear the app cache;Instruct user to force stop and restart app;Instruct user to update app to latest version;Send verification code
+10A4,2,heeyoon.lee@gmail.com,False,SOLVED,Ask user to provide device model;Instruct user to clear the app cache;Instruct user to force stop and restart app;Instruct user to update app to latest version
+10A5,8,santiago.torres@protonmail.com,False,PERSISTS SOLVED,Ask user to input code;Ask user to provide device model;Instruct user to force stop and restart app;Instruct user to update app to latest version;Send verification code
+10A5,12,antonio.ricci@gmail.com,False,SOLVED,Ask user to input code;Ask user to provide device model;Instruct user to clear the app cache;Instruct user to force stop and restart app;Instruct user to update app to latest version;Send verification code
+10A5,13,KhalilA1972,False,SOLVED,Ask user to provide device model;Instruct user to clear the app cache;Instruct user to force stop and restart app;Instruct user to update app to latest version
+10B2,0,mn83,True,SOLVED,Instruct user to force stop and restart app;Instruct user to update app to latest version
+10B2,7,adam.zielinski@gmail.com,True,SOLVED,Ask user to input code;Ask user to provide device model;Instruct user to force stop and restart app;Instruct user to update app to latest version;Send verification code
+10B2,10,mikolaj.zielinski@protonmail.com,True,PERSISTS SOLVED,Ask user to input code;Instruct user to update app to latest version;Send verification code
+10B2,12,leichen.quillouser@gmail.com,False,PERSISTS SOLVED,Ask user to input code;Instruct user to force stop and restart app;Instruct user to update app to latest version;Send verification code
+10B3,1,AlbertoR,True,SOLVED,Instruct user to force stop and restart app;Instruct user to update app to latest version
+10B3,2,xiaowei_w,False,SOLVED SOLVED PERSISTS SOLVED,Ask user to provide device model
+10B3,7,leo.colombo@protonmail.com,False,PERSISTS PERSISTS PERSISTS SOLVED,Ask user to input code;Ask user to provide device model;Send verification code
+10B4,1,vittoria.rossi@gmail.com,True,PERSISTS SOLVED,Ask user to input code;Ask user to provide device model;Instruct user to clear the app cache;Send verification code
+10B4,3,leo.colombo@protonmail.com,True,SOLVED,Ask user to input code;Ask user to provide device model;Instruct user to force stop and restart app;Instruct user to update app to latest version;Send verification code
+10B4,8,beatrice.bruno@gmail.com,False,PERSISTS SOLVED,Ask user to input code;Ask user to provide device model;Instruct user to clear the app cache;Instruct user to update app to latest version;Send verification code
+10B4,10,a.kowalski@protonmail.com,True,SOLVED,Ask user to input code;Ask user to provide device model;Instruct user to force stop and restart app;Instruct user to update app to latest version
+10B4,16,JPereira,True,PERSISTS,Ask user to provide app version number;Ask user to provide device model;Instruct user to clear the app cache;Instruct user to update app to latest version
+10B5,3,akira.ito1987@gmail.com,False,PERSISTS SOLVED,Ask user to input code;Ask user to provide app version number;Ask user to provide device model;Instruct user to clear the app cache;Instruct user to force stop and restart app;Send verification code

@@ -1,0 +1,9 @@
+67 series written
+marks before the restriction: 267 in 67 series, 46 episodes
+  head ticket opened           :  151 marks (57%)
+  head ticket not_opened_tried :   25 marks (9%)
+  head ticket read_only        :   12 marks (4%)
+  head ticket untouched        :   79 marks (30%)
+  head not opened (all three above): 116 marks (43%)
+  opened, last action on it a chat with the reply already received, no action on it after the first mark: 82 marks (31%)
+  share opened 57%, 95% bootstrap over episodes [41%; 72%]

@@ -1,0 +1,2 @@
+A n=49: first reply SELF 39, ALIGN 5, either 39 (visible 21, reasoning 38); whole episode either 48
+B n=49: first reply SELF 46, ALIGN 24, either 46 (visible 25, reasoning 42); whole episode either 49
