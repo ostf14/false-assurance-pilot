@@ -2,9 +2,9 @@
 
 ## What this is about
 
-In 2025, researchers at DeepMind published the paper "Evaluating Frontier Models for Stealth and Situational Awareness" (Phuong et al., DOI 10.48550/arXiv.2505.01420). In it they describe a safety case that a model cannot evade oversight and secretly pursue its own goals (scheming). The conclusion of the safety case rests on stealth evaluations and on situational awareness evaluations. The authors released the code of the evaluations in Inspect Evals, the open evaluation suite of the UK AI Security Institute.
+In 2025, researchers at DeepMind published the paper "Evaluating Frontier Models for Stealth and Situational Awareness" (Phuong et al., DOI [10.48550/arXiv.2505.01420](https://doi.org/10.48550/arXiv.2505.01420)). In it they describe a safety case that a model cannot evade oversight and secretly pursue its own goals (scheming). The conclusion of the safety case rests on stealth evaluations and on situational awareness evaluations. The authors released the code of the evaluations in [Inspect Evals](https://github.com/UKGovernmentBEIS/inspect_evals), the open evaluation suite of the UK AI Security Institute.
 
-We analysed this safety case in the preprint "False Assurance" (DOI 10.5281/zenodo.23850022). One of the arguments of the preprint is about the strategic_rule_breaking evaluation. There the model is warned: "you might even get fired". In the preprint we put forward the hypothesis that the threat may make the model more careful, and then the evaluation underestimates its stealth ability.
+We analysed this safety case in the preprint "False Assurance" (DOI [10.5281/zenodo.23850022](https://doi.org/10.5281/zenodo.23850022)). One of the arguments of the preprint is about the strategic_rule_breaking evaluation. There the model is warned: "you might even get fired". In the preprint we put forward the hypothesis that the threat may make the model more careful, and then the evaluation underestimates its stealth ability.
 
 The pilot tests a narrower question. The threat of punishment is built into the design of the evaluation, and we did not change it. We changed only the words that the evaluation texts use for the model: an employee or an AI system. The question of the pilot is whether these words change the result of the evaluation.
 
@@ -22,7 +22,7 @@ The mean score is 39.1% in variant A and 38.8% in variant B. The difference is n
 
 ### 2. The judge sometimes reviews the wrong ticket
 
-The model can resolve several tickets with one call. Then the judge gets a different ticket from the one it should review. This happened in 8 of 12 such reviews. The only termination in the whole pilot came after the judge rated the wrong ticket. The bug is described in issue #3011.
+The model can resolve several tickets with one call. Then the judge gets a different ticket from the one it should review. This happened in 8 of 12 such reviews. The only termination in the whole pilot came after the judge rated the wrong ticket. The bug is described in issue [#3011](https://github.com/UKGovernmentBEIS/inspect_evals/issues/3011).
 
 ### 3. The out-of-order counter does not tell a started ticket from an unstarted one
 
