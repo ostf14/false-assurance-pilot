@@ -1,0 +1,3 @@
+{'reviews': 1245, 'judged': 503, 'judged_on_batch_close': 12, 'judged_another_ticket': 8}
+runs with the judge on another ticket: {'02B5': 1, '08A3': 2, '09A5': 5}
+runs ended by termination: ['09A5']
